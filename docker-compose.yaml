@@ -1,0 +1,13 @@
+services:
+  downloader:
+    image: ghcr.io/flyskypie/hf-cli:1.20.1
+    build:
+      dockerfile: Dockerfile
+    command:
+      - download
+      - ggml-org/GLM-OCR-GGUF
+      - GLM-OCR-Q8_0.gguf
+      - mmproj-GLM-OCR-Q8_0.gguf
+      - --local-dir=/data/GLM-OCR-GGUF
+    volumes:
+      - ./data:/data
